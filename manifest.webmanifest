@@ -1,0 +1,18 @@
+{
+  "name": "إقراري — تدريب على الإقرارات الضريبية المصرية",
+  "short_name": "إقراري",
+  "description": "تدريب عملي على الإقرارات الضريبية المصرية: حالات جاهزة ونماذج تملأها وتصحيح فوري بمصادر القواعد.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f2e9",
+  "theme_color": "#0e4d3c",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml"}
+  ]
+}

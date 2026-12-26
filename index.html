@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>إقراري — تدريب على الإقرارات الضريبية المصرية</title>
+<meta name="description" content="تدريب عملي على تقديم الإقرارات الضريبية المصرية: حالات جاهزة، نماذج تملأها، وتصحيح فوري بمصادر القواعد.">
+<meta name="theme-color" content="#0e4d3c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{
+  --ink:#12211d; --mut:#5d6d67; --bg:#f5f2e9; --card:#ffffff; --line:#e4ddcb;
+  --green:#0e4d3c; --green2:#14795e; --gold:#c9a227; --red:#b3261e; --ok:#1b7f4d; --soft:#eef3ef;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic","Noto Naskh Arabic",system-ui,sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.75; font-size:16px;
+  -webkit-text-size-adjust:100%;
+}
+a{color:var(--green2); text-decoration:none}
+a:hover{text-decoration:underline}
+header{
+  position:sticky; top:0; z-index:30; background:var(--green); color:#fff;
+  padding:10px 14px; display:flex; align-items:center; gap:10px;
+  box-shadow:0 2px 10px rgba(0,0,0,.12);
+}
+header .brand{font-weight:700; font-size:17px; letter-spacing:.2px}
+header .brand small{display:block; font-weight:400; font-size:11px; opacity:.8}
+header .spacer{flex:1}
+header button.ghost{
+  background:rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.25);
+  border-radius:10px; padding:6px 10px; font-size:13px; font-family:inherit; cursor:pointer;
+}
+main{max-width:860px; margin:0 auto; padding:16px 14px 90px}
+h1{font-size:22px; margin:6px 0 4px}
+h2{font-size:18px; margin:22px 0 8px}
+h3{font-size:16px; margin:16px 0 6px}
+p{margin:8px 0}
+small{color:var(--mut)}
+.card{
+  background:var(--card); border:1px solid var(--line); border-radius:16px;
+  padding:16px; margin:12px 0; box-shadow:0 1px 2px rgba(18,33,29,.04);
+}
+.hero{background:linear-gradient(160deg,#0e4d3c,#14654d 60%,#1a7a5c); color:#fff; border:none}
+.hero h1{color:#fff}
+.hero p{color:#e6f0ea}
+.hero .pill{background:rgba(255,255,255,.14); color:#fff}
+.pill{
+  display:inline-block; background:var(--soft); color:var(--green);
+  border-radius:999px; padding:2px 10px; font-size:12.5px; font-weight:600; margin-inline-end:6px;
+}
+.pill.gold{background:#fbf3d6; color:#7a5c00}
+.pill.red{background:#fdecea; color:var(--red)}
+.pill.ok{background:#e7f4ec; color:var(--ok)}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  background:var(--green); color:#fff; border:none; border-radius:12px;
+  padding:12px 18px; font-size:16px; font-weight:600; font-family:inherit;
+  cursor:pointer; width:100%; margin-top:10px;
+}
+.btn:hover{background:var(--green2)}
+.btn.sec{background:#fff; color:var(--green); border:1.5px solid var(--green)}
+.btn.small{width:auto; padding:8px 14px; font-size:14px; margin:0}
+.btn[disabled]{opacity:.5; cursor:default}
+.list{display:grid; gap:10px}
+.item{
+  display:flex; gap:12px; align-items:center; background:var(--card);
+  border:1px solid var(--line); border-radius:14px; padding:12px 14px; cursor:pointer;
+}
+.item:hover{border-color:var(--green2)}
+.item .ico{font-size:22px; width:34px; text-align:center}
+.item .t{flex:1}
+.item .t b{display:block; font-size:15.5px}
+.item .t span{font-size:12.5px; color:var(--mut)}
+.item .st{font-size:12px; white-space:nowrap}
+table{width:100%; border-collapse:collapse; font-size:14px; margin:8px 0}
+th,td{padding:7px 8px; border-bottom:1px solid var(--line); text-align:right; vertical-align:top}
+th{background:#faf8f1; font-weight:600; font-size:13px; color:#3b4a45}
+td.num,th.num{text-align:left; font-variant-numeric:tabular-nums; white-space:nowrap}
+.tblwrap{overflow-x:auto; -webkit-overflow-scrolling:touch}
+.field{border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin:10px 0; background:#fff}
+.field label{display:block; font-weight:600; font-size:14.5px; margin-bottom:6px}
+.field .hint{font-size:12.5px; color:var(--mut); font-weight:400; display:block; margin-top:2px}
+.field .inrow{display:flex; align-items:center; gap:8px}
+.field input[type=text], .field select{
+  flex:1; width:100%; padding:10px 12px; font-size:16px; font-family:inherit;
+  border:1.5px solid #cfd8d3; border-radius:10px; background:#fcfcfa; color:var(--ink);
+}
+.field input[type=text]:focus, .field select:focus{outline:none; border-color:var(--green2); background:#fff}
+.field .unit{font-size:13px; color:var(--mut); white-space:nowrap}
+.field.ok{border-color:#9ed3b4; background:#f4fbf6}
+.field.bad{border-color:#e6a9a3; background:#fef7f6}
+.fb{margin-top:8px; font-size:13.5px; display:none}
+.field.ok .fb, .field.bad .fb{display:block}
+.fb .ans{font-weight:700}
+.fb .why{margin-top:4px; color:#33413c}
+.fb .src{margin-top:6px; font-size:12.5px}
+.bar{height:9px; background:#e7e2d2; border-radius:99px; overflow:hidden; margin:8px 0}
+.bar > i{display:block; height:100%; background:linear-gradient(90deg,#14795e,#1b9c74)}
+.score{display:flex; align-items:center; gap:12px; justify-content:space-between; flex-wrap:wrap}
+.score .big{font-size:26px; font-weight:700; color:var(--green)}
+.note{background:#fbf6e5; border:1px solid #ecdca8; border-radius:12px; padding:10px 12px; font-size:13.5px; margin:12px 0}
+.note b{color:#7a5c00}
+.warn{background:#fdeeec; border:1px solid #f0c3bd; border-radius:12px; padding:10px 12px; font-size:13.5px; margin:12px 0}
+details{border:1px solid var(--line); border-radius:12px; padding:10px 12px; background:#fff; margin:10px 0}
+details summary{cursor:pointer; font-weight:600; font-size:14.5px}
+details[open] summary{margin-bottom:6px}
+.kv{display:grid; grid-template-columns:auto 1fr; gap:6px 12px; font-size:14px}
+.kv dt{color:var(--mut)}
+.kv dd{margin:0; font-weight:600}
+nav.tabs{display:flex; gap:6px; overflow-x:auto; margin:10px 0 0; padding-bottom:4px}
+nav.tabs a{
+  padding:7px 12px; border-radius:999px; background:#fff; border:1px solid var(--line);
+  font-size:13.5px; white-space:nowrap; color:var(--ink);
+}
+nav.tabs a.on{background:var(--green); color:#fff; border-color:var(--green)}
+footer{max-width:860px; margin:0 auto; padding:10px 14px 40px; color:var(--mut); font-size:12.5px; text-align:center}
+.sticky-actions{position:sticky; bottom:0; background:linear-gradient(180deg,rgba(245,242,233,0),var(--bg) 40%); padding:10px 0}
+.legend{font-size:12.5px; color:var(--mut)}
+.chip-row{display:flex; gap:8px; flex-wrap:wrap; margin:8px 0}
+hr{border:none; border-top:1px solid var(--line); margin:18px 0}
+@media print{header,footer,.sticky-actions,.btn{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <button class="ghost" id="back" style="display:none" onclick="history.length>1?history.back():go('#/')">رجوع</button>
+  <div class="brand">إقراري<small>تدريب على الإقرارات الضريبية المصرية</small></div>
+  <div class="spacer"></div>
+  <button class="ghost" id="prog" onclick="go('#/progress')">تقدّمي</button>
+</header>
+<main id="app"></main>
+<footer>
+  أداة تدريب — ليست تقديمًا فعليًا لأي إقرار. الأرقام محسوبة على قواعد ٢٠٢٦ ومصدر كل قاعدة مذكور جانبها.
+</footer>
+<script src="data.js"></script>
+<script src="tasks.js"></script>
+<script src="tasks2.js"></script>
+<script src="app.js"></script>
+<script>
+if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+</script>
+</body>
+</html>
