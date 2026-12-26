@@ -1,5 +1,5 @@
-var CACHE = 'eqrar-v4';
-var FILES = ['./','index.html','data.js?v=3','tasks.js?v=3','tasks2.js?v=3','app.js?v=3','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png'];
+var CACHE = 'eqrar-v5';
+var FILES = ['./','index.html','data.js?v=3','tasks.js?v=3','tasks2.js?v=3','app.js?v=4','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png'];
 self.addEventListener('install', function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(FILES); }).then(function(){ return self.skipWaiting(); }));
 });
