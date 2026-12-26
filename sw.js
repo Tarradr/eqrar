@@ -1,4 +1,4 @@
-var CACHE = 'eqrar-v2';
+var CACHE = 'eqrar-v3';
 var FILES = ['./','index.html','data.js','tasks.js','tasks2.js','app.js','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png'];
 self.addEventListener('install', function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(FILES); }).then(function(){ return self.skipWaiting(); }));
@@ -8,14 +8,14 @@ self.addEventListener('activate', function(e){
     return Promise.all(keys.filter(function(k){ return k!==CACHE; }).map(function(k){ return caches.delete(k); }));
   }).then(function(){ return self.clients.claim(); }));
 });
+/* شبكة أولًا: التحديثات توصل فورًا، والكاش للعمل بدون إنترنت */
 self.addEventListener('fetch', function(e){
   if (e.request.method !== 'GET') return;
-  e.respondWith(caches.match(e.request).then(function(hit){
-    if (hit) return hit;
-    return fetch(e.request).then(function(res){
-      var copy = res.clone();
-      caches.open(CACHE).then(function(c){ c.put(e.request, copy); }).catch(function(){});
-      return res;
-    }).catch(function(){ return caches.match('index.html'); });
+  e.respondWith(fetch(e.request).then(function(res){
+    var copy = res.clone();
+    caches.open(CACHE).then(function(c){ c.put(e.request, copy); }).catch(function(){});
+    return res;
+  }).catch(function(){
+    return caches.match(e.request).then(function(hit){ return hit || caches.match('index.html'); });
   }));
 });
