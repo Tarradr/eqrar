@@ -186,7 +186,7 @@ function bindTask(t, fields){
     var pct = Math.round(ok/total*100);
     var sc = document.getElementById('scorecard');
     sc.style.display = 'block';
-    document.getElementById('scoretxt').textContent = ok + ' / ' + total;
+    document.getElementById('scoretxt').textContent = ok + ' من ' + total;
     document.getElementById('scorebar').style.width = pct + '%';
     var msg = pct===100 ? 'تمام — النموذج ده خلص صح. اللي بعده!' :
               pct>=60 ? 'قريب. بص على الخانات الحمرا والشرح تحتها.' :
